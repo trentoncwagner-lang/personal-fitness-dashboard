@@ -27,7 +27,7 @@ A native SwiftUI application for lean muscle gain: food logging, daily calorie/m
 | Directory | Purpose |
 |---|---|
 | `ios/Momentum` | Five native tabs, SwiftData, HealthKit, camera, AI client, settings, reminders |
-| `ios/Momentum.xcodeproj` | App/test targets, shared scheme, local FitnessCore package |
+| `ios/Momentum.xcodeproj` | App/test targets, shared scheme, directly compiled shared core source |
 | `Core` | Deterministic nutrition/day-boundary/weight logic and Swift tests |
 | `backend` | Authenticated stateless AI proxy, Structured Outputs, controlled tools, barcode lookup |
 | `ios/MomentumTests` | Native persistence, export/deletion, isolated demo, Health import fixtures |

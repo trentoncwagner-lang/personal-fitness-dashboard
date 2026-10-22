@@ -1,6 +1,5 @@
 import SwiftUI
 import SwiftData
-import FitnessCore
 
 struct NutritionView: View {
     @Environment(AppStore.self) private var store

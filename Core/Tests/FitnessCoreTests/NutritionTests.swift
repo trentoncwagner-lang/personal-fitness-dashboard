@@ -1,5 +1,9 @@
 import XCTest
+#if MOMENTUM_APP_TESTS
+@testable import Momentum
+#else
 @testable import FitnessCore
+#endif
 final class NutritionTests: XCTestCase {
     var calendar: Calendar { var c=Calendar(identifier:.gregorian); c.timeZone=TimeZone(identifier:"America/Phoenix")!; return c }
     func date(_ value: String) -> Date { ISO8601DateFormatter().date(from:value)! }

@@ -1,6 +1,5 @@
 import SwiftUI
 import SwiftData
-import FitnessCore
 
 struct ProfileDraft {
     var current:Double;var target:Double;var units:String;var calories:Double;var protein:Double;var carbs:Double;var fat:Double;var pace:Double

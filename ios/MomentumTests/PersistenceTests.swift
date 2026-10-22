@@ -1,6 +1,5 @@
 import XCTest
 import SwiftData
-import FitnessCore
 @testable import Momentum
 
 @MainActor final class PersistenceTests:XCTestCase {

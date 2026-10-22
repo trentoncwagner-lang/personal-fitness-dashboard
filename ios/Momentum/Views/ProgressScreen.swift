@@ -1,7 +1,6 @@
 import SwiftUI
 import SwiftData
 import Charts
-import FitnessCore
 
 struct ProgressScreen:View {
     @Environment(\.modelContext) private var context

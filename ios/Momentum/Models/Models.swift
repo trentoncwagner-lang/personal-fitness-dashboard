@@ -1,6 +1,5 @@
 import Foundation
 import SwiftData
-import FitnessCore
 
 enum MomentumSchemaV1: VersionedSchema {
     static var versionIdentifier: Schema.Version { .init(1,0,0) }

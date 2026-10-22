@@ -1,7 +1,6 @@
 import Observation
 import SwiftUI
 import SwiftData
-import FitnessCore
 
 @MainActor @Observable final class AppStore {
     var error: String?

@@ -26,7 +26,7 @@ flowchart TD
     REVIEW --> DB
 ```
 
-The Swift package has no Apple-only dependencies and can be tested on any supported Swift toolchain. The app links it through a relative local package reference. The iOS target uses SwiftUI, SwiftData, Charts, HealthKit, PhotosUI, UIKit camera capture, VisionKit barcode recognition, AVFoundation permissions, Network connectivity, UserNotifications, Security Keychain and URLSession. No third-party iOS libraries are required. The backend requires Node 20+, uses built-in HTTP/fetch/crypto, and has no runtime npm dependencies.
+The Swift package has no Apple-only dependencies and can be tested on any supported Swift toolchain. The iPhone app compiles the same `Core/Sources/FitnessCore` files directly into its app target. This keeps their architecture and SDK identical to the app and avoids a separately compiled package module. The standalone package remains available for independent core tests. The iOS target uses SwiftUI, SwiftData, Charts, HealthKit, PhotosUI, UIKit camera capture, VisionKit barcode recognition, AVFoundation permissions, Network connectivity, UserNotifications, Security Keychain and URLSession. No third-party iOS libraries are required. The backend requires Node 20+, uses built-in HTTP/fetch/crypto, and has no runtime npm dependencies.
 
 ## Source of truth
 

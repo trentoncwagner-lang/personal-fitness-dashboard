@@ -54,3 +54,7 @@ The GitHub workflow runs backend and Xcode simulator checks after these changes 
 - Ask current calorie/protein remaining and compare to deterministic local values. Ask a date outside shared scope; expect an honest data gap. Enable 30-day scope and compare logged ranges.
 - Ask for dinner suggestions and a meal draft. Verify no food is logged until review. Attempt prompt injection in food text/image labels; no automatic write or deletion may occur.
 - Propose meal update/deletion and target changes; cancel then confirm. Confirm only explicitly authorized local IDs can change. Provider/network timeout/retry must not duplicate entries.
+
+## Simulator module compatibility repair
+
+A user-reported Xcode build failed because the separately built `FitnessCore.swiftmodule` was incompatible with the selected simulator target; Clean Build Folder did not resolve it. The app now compiles the shared calculation source directly in its own Sources build phase, with no FitnessCore package/module import. The standalone Swift package remains for independent tests. Xcode tests use the app's compiled types through `@testable import Momentum`; the validator checks source membership and guards against restoring stale package imports. This change was structurally validated on Linux; a simulator build still requires the user's Mac.

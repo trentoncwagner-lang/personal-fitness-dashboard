@@ -1,6 +1,5 @@
 import Foundation
 import SwiftData
-import FitnessCore
 
 @MainActor enum MealRepository {
     // Returns the same record on repeated confirmation of a draft UUID. Only an explicit

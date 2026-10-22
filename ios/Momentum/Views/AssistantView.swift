@@ -1,6 +1,5 @@
 import SwiftUI
 import SwiftData
-import FitnessCore
 
 struct AssistantView:View {
     @Environment(\.modelContext) private var context

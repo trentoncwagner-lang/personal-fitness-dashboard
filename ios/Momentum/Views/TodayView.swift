@@ -1,7 +1,6 @@
 import SwiftUI
 import SwiftData
 import Charts
-import FitnessCore
 
 struct TodayView: View {
     @Environment(AppStore.self) private var store

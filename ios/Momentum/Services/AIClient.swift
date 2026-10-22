@@ -1,6 +1,5 @@
 import Foundation
 import Security
-import FitnessCore
 
 protocol NutritionAIProvider {
     func analyze(description:String,image:Data?) async throws -> MealEstimate
