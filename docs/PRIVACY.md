@@ -1,0 +1,15 @@
+# Privacy and permissions
+
+- Nutrition, weight, imported workout summaries, chat history and photos live in the iOS application sandbox using SwiftData and the device's data protection. There is no CloudKit database, advertising SDK, analytics SDK, public profile or tracking system.
+- Device/iCloud backups are managed by iOS and the user's settings. Local-first does not mean device backups never contain the app's files. Use a device passcode and review backup settings.
+- HealthKit requests only read access for steps, body mass, workouts, active energy, and walking/running distance. No Health write permission is requested. No manual entry is written back to Apple Health in this release.
+- Health access can be skipped at onboarding. Use Apple Health's app access settings to change individual permissions. Stop automatic refresh in Momentum to stop observers/background requests; already imported local records remain until deletion. Empty results can mean no data or unavailable permission.
+- Camera access is requested only when opening the camera/barcode scanner. PhotosPicker gives access only to selected photos. Camera denial has a manual entry fallback.
+- Notifications are requested only after saving an enabled reminder. Each reminder is independently configurable and opt-in. Reminder text does not accuse the user of missing meals.
+- AI starts off. Configure a private HTTPS backend and device Keychain access token to enable it. The OpenAI API key is never an app setting. Photos/descriptions go to that backend and OpenAI only after Analyze. Review provider data policies before enabling. Only selected assistant scope goes after Send; 30-day history requires its toggle. A separate toggle optionally includes up to eight recent chat messages.
+- Food-product barcode digits go to Open Food Facts through the proxy. Listings are crowdsourced and unverified; check packaging. Restaurant food estimates are not official restaurant lookups.
+- Proxy request bodies, credentials and health records are not logged. Configure the hosting provider and reverse proxy so they also avoid request-body/auth-header logging. Secure tokens and keys using the host's secret manager; never Git.
+- Turn off AI to stop AI actions. Remove a saved photo by editing its meal. Delete a meal to remove its photo and food records. Delete all local data in Settings removes records, chats, photos, profile, sync state and Keychain proxy token, and cancels reminders/observers. Apple Health originals and data already sent to providers are not deleted by this action. Reconnecting Health imports accessible originals again.
+- Full JSON export includes locally stored photos and imported health information. Credentials and query anchors are excluded. Treat exports as sensitive. Restore/import UI is not implemented yet.
+
+The included privacy manifest declares no tracking and no developer-collected backend database. Before distribution or changing providers/data practices, review the manifest and current Apple privacy disclosure requirements against the deployed service. This document is a technical description, not a claim of an independent security audit.

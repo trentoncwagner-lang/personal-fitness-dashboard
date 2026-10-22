@@ -1,0 +1,31 @@
+name: Validate Momentum
+on: [push, pull_request]
+jobs:
+  proxy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix backend
+      - run: npm test --prefix backend
+      - run: python3 scripts/validate_project.py
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run deterministic Swift package tests
+        run: swift test --package-path Core --jobs 4
+      - name: Pick an available iPhone simulator
+        run: |
+          xcrun simctl list devices available -j > /tmp/devices.json
+          python3 - <<'PY'
+          import json, os
+          data=json.load(open('/tmp/devices.json'))
+          candidates=[d['udid'] for runtime,devices in data['devices'].items() if 'iOS' in runtime for d in devices if d.get('isAvailable') and d['name'].startswith('iPhone')]
+          assert candidates, 'No iPhone simulator installed'
+          with open(os.environ['GITHUB_ENV'],'a') as output: output.write('SIMULATOR_ID='+candidates[0]+'\n')
+          PY
+      - name: Build and run native persistence and logic tests
+        run: xcodebuild test -project ios/Momentum.xcodeproj -scheme Momentum -destination "platform=iOS Simulator,id=$SIMULATOR_ID" -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO

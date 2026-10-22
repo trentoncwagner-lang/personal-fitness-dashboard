@@ -1,0 +1,16 @@
+node_modules/
+*.log
+.env
+.DS_Store
+.env.*
+!.env.example
+.DerivedData/
+DerivedData/
+.build/
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+__pycache__/
+*.store
+*.store-shm
+*.store-wal
