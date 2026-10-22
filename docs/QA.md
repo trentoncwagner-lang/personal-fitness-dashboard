@@ -58,3 +58,7 @@ The GitHub workflow runs backend and Xcode simulator checks after these changes 
 ## Simulator module compatibility repair
 
 A user-reported Xcode build failed because the separately built `FitnessCore.swiftmodule` was incompatible with the selected simulator target; Clean Build Folder did not resolve it. The app now compiles the shared calculation source directly in its own Sources build phase, with no FitnessCore package/module import. The standalone Swift package remains for independent tests. Xcode tests use the app's compiled types through `@testable import Momentum`; the validator checks source membership and guards against restoring stale package imports. This change was structurally validated on Linux; a simulator build still requires the user's Mac.
+
+## SwiftUI report builders and Health observer isolation
+
+The user's subsequent Xcode compile exposed missing result-builder annotations on `weeklyReport`, `monthlyReport`, and `weightHistory`. These helpers contain multiple sibling views and now explicitly use `@ViewBuilder`; the other view helpers were reviewed for the same pattern. The HealthKit observer no longer captures a non-Sendable `ModelContext` in its callback: the context is retained/accessed on the main-actor service, while the callback captures only the actor-isolated service and a generation number. Stopping observers clears that context and invalidates queued callbacks. Structural and Swift grammar checks pass on Linux; the user's Xcode build is required to verify these compiler fixes against the Apple SDK.

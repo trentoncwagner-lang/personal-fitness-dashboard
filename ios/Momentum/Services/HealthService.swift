@@ -7,6 +7,7 @@ import SwiftData
     private let store=HKHealthStore()
     private var observers:[HKObserverQuery]=[]
     private var epoch=0
+    private var observerContext:ModelContext?
     var refreshing=false
     var message="Connect Apple Health in Settings. Food logging works without Health access."
     var lastRefresh: Date?
@@ -24,12 +25,14 @@ import SwiftData
     }
     func registerObservers(context: ModelContext) {
         guard observers.isEmpty,HKHealthStore.isHealthDataAvailable() else { return }
+        observerContext=context
+        let registrationEpoch=epoch
         let types:[HKSampleType]=[Self.steps,Self.mass,Self.energy,Self.distance,HKObjectType.workoutType()]
         for type in types {
             let query=HKObserverQuery(sampleType:type,predicate:nil) { [weak self] _,completion,error in
                 guard error == nil else { completion();return }
                 Task { @MainActor in
-                    if let self { await self.refresh(context:context) }
+                    if let self,self.epoch == registrationEpoch,let context=self.observerContext { await self.refresh(context:context) }
                     completion()
                 }
             }
@@ -39,6 +42,7 @@ import SwiftData
     }
     func stop() {
         epoch += 1
+        observerContext=nil
         for query in observers { store.stop(query) };observers=[]
         store.disableAllBackgroundDelivery { _,_ in }
         message="Health refresh disabled. Previously imported records are retained until deleted."

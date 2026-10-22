@@ -83,6 +83,7 @@ struct ProgressScreen:View {
             Text("Health aggregates cover the latest 90 days after refresh. Older or unreadable steps remain unavailable.").font(.caption).foregroundStyle(Theme.muted)
         }
     }
+    @ViewBuilder
     private var weeklyReport:some View {
         let currentWeek=calendar.dateInterval(of:.weekOfYear,for:end)!
         let previousStart=calendar.date(byAdding:.day,value:-7,to:currentWeek.start)!
@@ -113,6 +114,7 @@ struct ProgressScreen:View {
         Text("• Record morning weight on several days and compare averages.")
         Text("These are practical observations, not automatic goal changes or proof of cause and effect.").font(.caption).foregroundStyle(Theme.muted)
     }
+    @ViewBuilder
     private var monthlyReport:some View {
         let month=calendar.dateInterval(of:.month,for:end)!
         let previous=calendar.dateInterval(of:.month,for:month.start.addingTimeInterval(-1))!
@@ -129,6 +131,7 @@ struct ProgressScreen:View {
         let count=workouts.filter{$0.startAt>=month.start && $0.startAt<min(month.end,endExclusive)}.count
         Text("\(count) workouts recorded this month. Missing or partial days limit comparisons; associations are not proof of cause and effect.").font(.caption).foregroundStyle(Theme.muted)
     }
+    @ViewBuilder
     private var weightHistory:some View {
         Text("Measured weight history").font(.headline)
         ForEach(filteredWeights.reversed()) { weight in
